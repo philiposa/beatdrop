@@ -1,13 +1,14 @@
 import time
 import httpx
 import os
+from typing import Optional
 
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
 SPOTIFY_SEARCH_URL = "https://api.spotify.com/v1/search"
 EXPIRE_BUFFER = 60
 
-# Cached token: spotify tokens last 1 hour
-_token: str | None = None
+# Cached token
+_token: Optional[str] = None
 _token_expires_at: float = 0
 
 async def _get_token() -> str:
