@@ -16,6 +16,7 @@ async def websocket_endpoint(websocket: WebSocket, room_code: str, user_id: str,
         "type": "player_joined",
         "username": username,
         "players": [p.model_dump() for p in room.players],
+        "host_id": room.host_id,
     })
 
     try:

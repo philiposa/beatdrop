@@ -2,6 +2,7 @@ import json
 import random
 import string
 import time
+from typing import Optional
 from fastapi import WebSocket
 from app.models.room import Room, Player, RoomState, CurrentRound, Guess
 
@@ -27,7 +28,7 @@ class RoomManager:
         self.connections[code] = {}
         return room
 
-    def get_room(self, code: str) -> Room | None:
+    def get_room(self, code: str) -> Optional[Room]:
         return self.rooms.get(code)
 
     def delete_room(self, code: str):
@@ -92,7 +93,7 @@ class RoomManager:
         room.host_id = to_user_id
         return True
 
-    def start_round(self, code: str, track_id: str, preview_url: str, track_name: str, artist_name: str) -> CurrentRound | None:
+    def start_round(self, code: str, track_id: str, preview_url: str, track_name: str, artist_name: str) -> Optional[CurrentRound]:
         room = self.rooms.get(code)
         if not room:
             return None
@@ -113,7 +114,7 @@ class RoomManager:
         room.round_number += 1
         return round_data
 
-    def submit_guess(self, code: str, user_id: str, guess_text: str) -> dict | None:
+    def submit_guess(self, code: str, user_id: str, guess_text: str) -> Optional[dict]:
         room = self.rooms.get(code)
         if not room or room.state != RoomState.playing or not room.current_round:
             return None

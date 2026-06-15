@@ -59,6 +59,7 @@ export function useGameSocket(
       switch (msg.type) {
         case "player_joined":
           setPlayers(msg.players);
+          setHostId(msg.host_id);
           break;
 
         case "player_left":
